@@ -27,6 +27,29 @@ go.work.sum
 
 # env file
 .env
+.env.*
+!.env.example
+
+# Local secrets and migration artifacts
+/secrets/
+/artifacts/
+/reports/
+*.dump
+*.bak
+*.sql.gz
+*.sql.zip
+
+# Local configuration overrides
+/configs/*.local.*
+
+# Terraform state and local working files (if adopted later)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
 
 # Editor/IDE
 # .idea/
