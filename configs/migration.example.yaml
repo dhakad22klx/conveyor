@@ -1,0 +1,48 @@
+# Design example only. No parser or executable consumes this file.
+# Replace TBD values after discovery; keep credentials outside configuration.
+# Secret references below are illustrative identifiers, not a defined resolver.
+plan_version: draft
+name: local-docker-to-gcp
+
+source:
+  engine: TBD
+  version: TBD
+  docker_service: TBD
+  host: TBD # Depends on whether the future runner is on the host or Docker network.
+  port: null # Set after choosing the engine and Docker port mapping.
+  database: TBD
+  credentials_ref: TBD
+
+destination:
+  provider: google-cloud
+  service: TBD # Candidate: cloud-sql; confirm compatibility first.
+  engine: TBD
+  version: TBD
+  project_id: TBD
+  region: TBD
+  instance: TBD
+  database: TBD
+  connection_ref: TBD # Route, TLS, and authentication still need a design.
+  credentials_ref: TBD
+
+migration:
+  method: TBD # Candidate: native-export-import.
+  included_schemas: [] # Must be explicitly selected; empty has no defined meaning.
+  write_freeze_required: true # Candidate one-time workflow.
+  artifact_directory: TBD # Protected location outside version control.
+  artifact_retention: TBD
+  downtime_budget_minutes: null
+  existing_target_policy: require-empty
+
+validation:
+  schema_objects: true
+  exact_row_counts: true
+  key_integrity: true
+  critical_content_checks: [] # Define engine-specific comparisons after discovery.
+  application_checks: [] # Define critical workflows and acceptance thresholds.
+
+cutover:
+  owner: TBD
+  observation_window_minutes: null
+  rollback_trigger: TBD
+  source_retention: TBD
