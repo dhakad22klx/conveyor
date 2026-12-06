@@ -21,8 +21,7 @@ discovery establishes a need for them.
 ## Start here
 
 1. Complete the [source and target inventory](docs/discovery.md).
-2. Review the [architecture](docs/architecture.md) and
-   [pending decisions](docs/decisions/0001-initial-migration-scope.md).
+2. Review the [architecture](docs/architecture.md) and [pending decisions](docs/decisions/0001-initial-migration-scope.md).
 3. Review the [migration runbook](docs/migration-runbook.md).
 4. Use the [roadmap](docs/roadmap.md) to scope the next implementation step.
 
